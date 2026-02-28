@@ -1,5 +1,4 @@
 use iced::widget::{Column, button, column, text};
-use magic::{display, interact};
 
 #[derive(Default)]
 struct Counter {
@@ -19,7 +18,9 @@ impl Counter {
                 self.value += 1;
             }
             Message::Decrement => {
-                self.value -= 1;
+                if self.value > 0 {
+                    self.value -= 1;
+                }
             }
         }
     }
@@ -32,12 +33,8 @@ impl Counter {
     }
 }
 
-fn main() {
-    let mut counter = Counter::default();
-
-    let interface = counter.view();
-
-    display(&interface);
+fn main() -> iced::Result {
+    iced::run(Counter::update, Counter::view)
 }
 
 // #[test]
